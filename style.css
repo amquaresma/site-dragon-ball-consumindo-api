@@ -1,0 +1,486 @@
+body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: 'Roboto', sans-serif;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.section-title {
+    color: #ffc107;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(255,193,7,0.5) 0%, rgba(255,193,7,1) 50%, rgba(255,193,7,0.5) 100%);
+    border-radius: 3px;
+}
+
+.section-subtitle {
+    color: #adb5bd;
+    font-size: 1.1rem;
+}
+
+#mainNav {
+    transition: background-color 0.3s ease;
+    padding: 1rem 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#mainNav .navbar-brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ffc107;
+}
+
+#mainNav .navbar-nav .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    transition: color 0.3s ease;
+}
+
+#mainNav .navbar-nav .nav-item .nav-link:hover,
+#mainNav .navbar-nav .nav-item .nav-link:active {
+    color: #ffc107;
+}
+
+@media (max-width: 992px) {
+    #mainNav .navbar-nav {
+        margin-top: 1rem;
+        padding: 1rem 0;
+        border-top: 1px solid rgba(255, 193, 7, 0.2);
+    }
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                url('https://wallpapers.com/images/hd/dragon-ball-classic-collection-7v4h1bnl4kkdq1ph.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 76px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255, 193, 7, 0.2) 0%, rgba(0, 0, 0, 0.6) 60%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #ffc107;
+    text-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #e9ecef;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.pulse-btn {
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 193, 7, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+
+.features-section {
+    background-color: #212529;
+    border-top: 3px solid rgba(255, 193, 7, 0.3);
+    border-bottom: 3px solid rgba(255, 193, 7, 0.3);
+}
+
+.feature-item {
+    background-color: #343a40;
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(255, 193, 7, 0.2);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #ffc107;
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background-color: rgba(255, 193, 7, 0.1);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+}
+
+.feature-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #f8f9fa;
+}
+
+.feature-desc {
+    color: #adb5bd;
+}
+
+.explorer-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.85)), 
+                url('https://images.wallpapersden.com/image/download/dragon-ball-z-hd-goku_bGhuZ2WUqZqaraWkpJRnamtlrWZlbWU.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 5rem 0;
+}
+
+.search-card {
+    background-color: #343a40;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.loading-animation {
+    margin-bottom: 1rem;
+}
+
+.loading-text {
+    color: #e9ecef;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: #ffc107;
+    margin-bottom: 1rem;
+}
+
+.empty-state-title {
+    color: #e9ecef;
+    font-weight: 600;
+}
+
+.empty-state-desc {
+    color: #adb5bd;
+}
+
+.about-section {
+    background: linear-gradient(rgba(26, 29, 32, 0.97), rgba(26, 29, 32, 0.95)), 
+                url('https://c4.wallpaperflare.com/wallpaper/246/739/689/dragon-ball-goku-super-saiyan-blue-dragon-ball-super-wallpaper-preview.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 5rem 0;
+}
+
+.about-content {
+    padding: 1rem;
+}
+
+.about-text {
+    color: #e9ecef;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.about-image {
+    position: relative;
+    padding: 1rem;
+}
+
+.dragon-balls-img {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    border: 3px solid rgba(255, 193, 7, 0.3);
+    transition: transform 0.5s ease;
+}
+
+.about-image:hover .dragon-balls-img {
+    transform: scale(1.03);
+}
+
+.about-badge {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: #ffc107;
+    color: #212529;
+    font-weight: 700;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transform: rotate(-5deg);
+}
+
+.cta-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                url('https://images.unsplash.com/photo-1596727147705-61a532a659bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 5rem 0;
+    position: relative;
+}
+
+.cta-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.cta-text {
+    font-size: 1.3rem;
+    color: #e9ecef;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.quiz-form .form-label {
+    font-weight: 600;
+    color: #e9ecef;
+}
+
+.quiz-form .form-control:focus, 
+.quiz-form .form-select:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+.quiz-section {
+    background-color: #343a40;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.quiz-title {
+    color: #ffc107;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.site-footer {
+    background-color: #1a1d20;
+    border-top: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.footer-content a {
+    transition: color 0.3s ease;
+}
+
+.footer-content a:hover {
+    color: #ffc107 !important;
+}
+
+.character-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    border: none;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.character-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(255, 193, 7, 0.25);
+}
+
+.character-card .card-header {
+    background-color: rgba(255, 193, 7, 0.15);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+.character-img-container {
+    height: 280px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.character-img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    padding: 10px;
+}
+
+.character-card:hover .character-img {
+    transform: scale(1.08);
+}
+
+.stat-badge {
+    border-radius: 50rem;
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.power-level {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #ffc107;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(255, 193, 7, 0.3);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #343a40;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ffc107;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e0a800;
+}
+
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 4rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 2rem;
+    }
+    
+    .cta-title {
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: auto;
+        min-height: 100vh;
+        padding: 6rem 0;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.8rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .feature-item {
+        padding: 1.5rem 1rem;
+    }
+    
+    .power-level {
+        font-size: 0.9rem;
+    }
+    
+    .cta-title {
+        font-size: 1.8rem;
+    }
+    
+    .cta-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+    
+    .search-card {
+        padding: 1rem;
+    }
+    
+    .character-img-container {
+        height: 220px;
+    }
+}

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Dragon Ball | Explorador de Personagens</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dragon text-warning"></i> Universo Dragon Ball
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Recursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#explorer">Explorador</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="modal" data-bs-target="#quizModal" href="#">Teste de Fã</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content text-center">
+            <h1 class="hero-title mb-4" data-aos="zoom-in" data-aos-duration="1000">DRAGON BALL</h1>
+            <h2 class="hero-subtitle mb-5" data-aos="fade-up" data-aos-delay="200">Explorador do Universo de Akira Toriyama</h2>
+            <p class="hero-description mb-5" data-aos="fade-up" data-aos-delay="400">Explore mais de 100 personagens da lendária série de anime. Encontre seus favoritos, descubra novos heróis e aprenda sobre o universo Dragon Ball.</p>
+            <div class="hero-cta d-flex justify-content-center gap-3" data-aos="fade-up" data-aos-delay="600">
+                <a href="#explorer" class="btn btn-warning btn-lg px-5 py-3 pulse-btn">
+                    <i class="fas fa-dragon me-2"></i> Explorar Personagens
+                </a>
+                <button type="button" class="btn btn-outline-light btn-lg px-5 py-3" data-bs-toggle="modal" data-bs-target="#quizModal">
+                    <i class="fas fa-tasks me-2"></i> Teste de Fã
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="feature-title">Pesquise Heróis</h3>
+                        <p class="feature-desc">Encontre qualquer personagem pelo nome com nossa poderosa ferramenta de busca.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <h3 class="feature-title">Filtre por Tipo</h3>
+                        <p class="feature-desc">Filtre personagens por raça, gênero e mais atributos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <h3 class="feature-title">Descoberta Aleatória</h3>
+                        <p class="feature-desc">Descubra novos personagens com apenas um clique.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="explorer" class="explorer-section py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Explorador de Personagens</h2>
+                <p class="section-subtitle">Encontre seus personagens favoritos de Dragon Ball</p>
+            </div>
+
+            <div class="row justify-content-center mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-lg-10">
+                    <div class="search-card">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" id="search-input" class="form-control" placeholder="Pesquisar personagem por nome...">
+                                    <button id="search-btn" class="btn btn-warning">
+                                        <i class="fas fa-search"></i> Buscar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="race-filter" class="form-select">
+                                    <option value="">Todas as Raças</option>
+                                    <option value="Saiyan">Saiyajin</option>
+                                    <option value="Human">Humano</option>
+                                    <option value="Namekian">Namekuseijin</option>
+                                    <option value="Frieza Race">Raça Freeza</option>
+                                    <option value="Android">Androide</option>
+                                    <option value="Majin">Majin</option>
+                                    <option value="God">Deus</option>
+                                    <option value="Angel">Anjo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="gender-filter" class="form-select">
+                                    <option value="">Todos os Gêneros</option>
+                                    <option value="Male">Masculino</option>
+                                    <option value="Female">Feminino</option>
+                                    <option value="Unknown">Desconhecido</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="col-lg-10 d-flex gap-3 justify-content-center">
+                    <button id="clear-btn" class="btn btn-outline-secondary">
+                        <i class="fas fa-trash"></i> Limpar Resultados
+                    </button>
+                    <button id="random-btn" class="btn btn-outline-info">
+                        <i class="fas fa-random"></i> Personagem Aleatório
+                    </button>
+                </div>
+            </div>
+
+            <div id="loading" class="text-center py-4 d-none">
+                <div class="loading-animation">
+                    <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                </div>
+                <p class="mt-3 loading-text">Buscando no universo Dragon Ball...</p>
+            </div>
+
+            <div id="error-message" class="alert alert-danger text-center d-none" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <span id="error-text">Erro ao carregar personagens. Por favor, tente novamente.</span>
+            </div>
+
+            <div id="results-container" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            </div>
+
+            <div id="empty-state" class="text-center py-5 d-none">
+                <div class="empty-state-icon">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <h3 class="empty-state-title mt-3">Nenhum Personagem Encontrado</h3>
+                <p class="empty-state-desc">Tente ajustar seus critérios de pesquisa ou filtros.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="about-content">
+                        <h2 class="section-title">Sobre Dragon Ball</h2>
+                        <p class="about-text">Dragon Ball é uma das séries de anime mais icônicas de todos os tempos, criada por Akira Toriyama. Começando em 1984 como um mangá na revista Weekly Shonen Jump, a história segue as aventuras de Goku desde a infância até a idade adulta enquanto ele treina em artes marciais e explora o mundo em busca das místicas Esferas do Dragão, artefatos que quando reunidos podem realizar qualquer desejo.</p>
+                        <p class="about-text">A série evoluiu através de várias fases: Dragon Ball clássico, que foca na infância de Goku; Dragon Ball Z, que apresenta Goku adulto e revela sua origem alienígena como um Saiyajin; Dragon Ball GT, considerada não-canônica; e Dragon Ball Super, a continuação oficial que introduz o multiverso e novas transformações divinas.</p>
+                        <p class="about-text">Com um elenco diversificado de personagens carismáticos, cada um possui habilidades, personalidades e transformações únicas. Desde poderosos Saiyajins como Vegeta e Gohan, Humanos habilidosos como Kuririn e Tenshinhan, os misteriosos Namekuseijins como Piccolo, até vilões memoráveis como a aterrorizante Raça Freeza, Cell e Majin Buu. A influência de Dragon Ball no gênero shonen e na cultura pop mundial é inegável, revolucionando a maneira como as batalhas e o desenvolvimento de personagens são retratados em animes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-image text-center">
+                        <img src="./kamehameha.jpg" alt="Kamehameha" class="img-fluid rounded dragon-balls-img">
+                        <div class="about-badge">
+                            <span>Kamehamehaaa!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer py-4 text-center">
+        <div class="container">
+            <div class="footer-content">
+                <p>Explorador de Personagens Dragon Ball | Usando <a href="https://dragonball-api.com" class="text-warning" target="_blank">Dragon Ball API</a></p>
+                <p class="small text-muted">&copy; Matheus Quaresma e Sophia Marques - Todos direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="quizModal" tabindex="-1" aria-labelledby="quizModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-bottom border-warning">
+                    <h5 class="modal-title text-warning" id="quizModalLabel">Teste do Fã de Dragon Ball</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="quiz-section">
+                        <h3 class="quiz-title text-center mb-4">Teste seus conhecimentos sobre Dragon Ball!</h3>
+
+                        <form id="quiz-form" class="quiz-form">
+                            <div class="mb-4">
+                                <label for="favorite-char" class="form-label">1. Qual é o seu personagem favorito?</label>
+                                <input type="text" class="form-control" id="favorite-char" name="favorite-char" placeholder="Ex: Goku, Vegeta, Piccolo...">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">2. Qual o seu nível de conhecimento sobre Dragon Ball?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="knowledge-level" id="level-1" value="2">
+                                    <label class="form-check-label" for="level-1">
+                                        Iniciante - Assisti alguns episódios
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="knowledge-level" id="level-2" value="4">
+                                    <label class="form-check-label" for="level-2">
+                                        Intermediário - Assisti algumas sagas
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="knowledge-level" id="level-3" value="6">
+                                    <label class="form-check-label" for="level-3">
+                                        Avançado - Assisti a série completa
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="knowledge-level" id="level-4" value="8">
+                                    <label class="form-check-label" for="level-4">
+                                        Expert - Conheço todos os detalhes e já revi várias vezes
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="favorite-transformation" class="form-label">3. Qual é a sua transformação favorita?</label>
+                                <select class="form-select" id="favorite-transformation" name="favorite-transformation">
+                                    <option value="">Selecione uma transformação</option>
+                                    <option value="ssj1">Super Saiyajin</option>
+                                    <option value="ssj2">Super Saiyajin 2</option>
+                                    <option value="ssj3">Super Saiyajin 3</option>
+                                    <option value="ssj4">Super Saiyajin 4</option>
+                                    <option value="ssjgod">Super Saiyajin God</option>
+                                    <option value="ssjblue">Super Saiyajin Blue</option>
+                                    <option value="ui">Ultra Instinct</option>
+                                    <option value="other">Outra</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">4. Qual é a sua saga favorita?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-saga" id="saga-1" value="saiyan">
+                                    <label class="form-check-label" for="saga-1">
+                                        Saga Saiyajin
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-saga" id="saga-2" value="frieza">
+                                    <label class="form-check-label" for="saga-2">
+                                        Saga Freeza
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-saga" id="saga-3" value="cell">
+                                    <label class="form-check-label" for="saga-3">
+                                        Saga Cell
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-saga" id="saga-4" value="buu">
+                                    <label class="form-check-label" for="saga-4">
+                                        Saga Majin Buu
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-saga" id="saga-5" value="super">
+                                    <label class="form-check-label" for="saga-5">
+                                        Dragon Ball Super
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">5. Qual das técnicas abaixo você considera mais poderosa?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-technique" id="technique-1" value="kamehameha">
+                                    <label class="form-check-label" for="technique-1">
+                                        Kamehameha
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-technique" id="technique-2" value="final-flash">
+                                    <label class="form-check-label" for="technique-2">
+                                        Final Flash
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-technique" id="technique-3" value="spirit-bomb">
+                                    <label class="form-check-label" for="technique-3">
+                                        Genki Dama (Spirit Bomb)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-technique" id="technique-4" value="special-beam-cannon">
+                                    <label class="form-check-label" for="technique-4">
+                                        Makankosappo (Special Beam Cannon)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="favorite-technique" id="technique-5" value="hakai">
+                                    <label class="form-check-label" for="technique-5">
+                                        Hakai (Destruição)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="watch-year" class="form-label">6. Em qual ano você começou a assistir Dragon Ball?</label>
+                                <select class="form-select" id="watch-year" name="watch-year">
+                                    <option value="">Selecione um período</option>
+                                    <option value="80s">Década de 1980</option>
+                                    <option value="90s">Década de 1990</option>
+                                    <option value="2000s">Anos 2000</option>
+                                    <option value="2010s">Anos 2010</option>
+                                    <option value="2020s">Anos 2020</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="fusion-pair" class="form-label">7. Qual é a sua fusão favorita?</label>
+                                <select class="form-select" id="fusion-pair" name="fusion-pair">
+                                    <option value="">Selecione uma fusão</option>
+                                    <option value="gogeta">Gogeta (Goku + Vegeta)</option>
+                                    <option value="vegito">Vegito (Goku + Vegeta)</option>
+                                    <option value="gotenks">Gotenks (Goten + Trunks)</option>
+                                    <option value="kefla">Kefla (Kale + Caulifla)</option>
+                                    <option value="zamasu">Zamasu Fusionado</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">8. Quem é o melhor vilão da série?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="best-villain" id="villain-1" value="frieza">
+                                    <label class="form-check-label" for="villain-1">
+                                        Freeza
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="best-villain" id="villain-2" value="cell">
+                                    <label class="form-check-label" for="villain-2">
+                                        Cell
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="best-villain" id="villain-3" value="buu">
+                                    <label class="form-check-label" for="villain-3">
+                                        Majin Buu
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="best-villain" id="villain-4" value="blackgoku">
+                                    <label class="form-check-label" for="villain-4">
+                                        Goku Black / Zamasu
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="best-villain" id="villain-5" value="jiren">
+                                    <label class="form-check-label" for="villain-5">
+                                        Jiren
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="best-villain" id="villain-6" value="other">
+                                    <label class="form-check-label" for="villain-6">
+                                        Outro
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">9. Você já colecionou algum item de Dragon Ball?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="collector" id="collector-1" value="yes">
+                                    <label class="form-check-label" for="collector-1">
+                                        Sim, tenho uma coleção
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="collector" id="collector-2" value="few">
+                                    <label class="form-check-label" for="collector-2">
+                                        Tenho alguns itens
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="collector" id="collector-3" value="no">
+                                    <label class="form-check-label" for="collector-3">
+                                        Nunca colecionei
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="collection-items" class="form-label">10. Quais itens de Dragon Ball você já teve ou tem? (Pode selecionar vários)</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="collection-items" id="item-1" value="action-figures">
+                                    <label class="form-check-label" for="item-1">
+                                        Action Figures
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="collection-items" id="item-2" value="manga">
+                                    <label class="form-check-label" for="item-2">
+                                        Mangás
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="collection-items" id="item-3" value="dvd">
+                                    <label class="form-check-label" for="item-3">
+                                        DVDs/Blu-rays
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="collection-items" id="item-4" value="games">
+                                    <label class="form-check-label" for="item-4">
+                                        Jogos de Videogame
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="collection-items" id="item-5" value="cards">
+                                    <label class="form-check-label" for="item-5">
+                                        Cards Colecionáveis
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="collection-items" id="item-6" value="clothing">
+                                    <label class="form-check-label" for="item-6">
+                                        Vestuário (Camisetas, etc)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="dragon-wish" class="form-label">11. Se você pudesse fazer um desejo com as Esferas do Dragão, qual seria?</label>
+                                <select class="form-select" id="dragon-wish" name="dragon-wish">
+                                    <option value="">Selecione um desejo</option>
+                                    <option value="immortality">Imortalidade</option>
+                                    <option value="power">Super Poderes</option>
+                                    <option value="wealth">Riqueza Infinita</option>
+                                    <option value="peace">Paz Mundial</option>
+                                    <option value="revival">Reviver Alguém</option>
+                                    <option value="other">Outro Desejo</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">12. Qual sua opinião sobre Dragon Ball GT?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gt-opinion" id="gt-1" value="love">
+                                    <label class="form-check-label" for="gt-1">
+                                        Adoro, é tão bom quanto as outras séries
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gt-opinion" id="gt-2" value="ok">
+                                    <label class="form-check-label" for="gt-2">
+                                        É bom, mas poderia ser melhor
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gt-opinion" id="gt-3" value="bad">
+                                    <label class="form-check-label" for="gt-3">
+                                        Não gosto muito
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gt-opinion" id="gt-4" value="never">
+                                    <label class="form-check-label" for="gt-4">
+                                        Nunca assisti
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">13. Quantos jogos de Dragon Ball você já jogou?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="games-played" id="games-1" value="many">
+                                    <label class="form-check-label" for="games-1">
+                                        Muitos jogos (mais de 5)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="games-played" id="games-2" value="few">
+                                    <label class="form-check-label" for="games-2">
+                                        Alguns jogos (2-5)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="games-played" id="games-3" value="one">
+                                    <label class="form-check-label" for="games-3">
+                                        Apenas um jogo
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="games-played" id="games-4" value="none">
+                                    <label class="form-check-label" for="games-4">
+                                        Nunca joguei nenhum jogo de Dragon Ball
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="favorite-game" class="form-label">14. Qual seu jogo favorito de Dragon Ball?</label>
+                                <select class="form-select" id="favorite-game" name="favorite-game">
+                                    <option value="">Selecione um jogo</option>
+                                    <option value="fighterz">Dragon Ball FighterZ</option>
+                                    <option value="xenoverse">Dragon Ball Xenoverse</option>
+                                    <option value="kakarot">Dragon Ball Z: Kakarot</option>
+                                    <option value="tenkaichi">Dragon Ball Z: Budokai Tenkaichi</option>
+                                    <option value="dokkan">Dragon Ball Z: Dokkan Battle</option>
+                                    <option value="legends">Dragon Ball Legends</option>
+                                    <option value="other">Outro</option>
+                                    <option value="none">Não jogo jogos de Dragon Ball</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">15. O que você acha da franquia Dragon Ball atualmente?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="franchise-opinion" id="franchise-1" value="better">
+                                    <label class="form-check-label" for="franchise-1">
+                                        Melhor que nunca
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="franchise-opinion" id="franchise-2" value="good">
+                                    <label class="form-check-label" for="franchise-2">
+                                        Boa, mas já foi melhor
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="franchise-opinion" id="franchise-3" value="decline">
+                                    <label class="form-check-label" for="franchise-3">
+                                        Em declínio
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="franchise-opinion" id="franchise-4" value="neutral">
+                                    <label class="form-check-label" for="franchise-4">
+                                        Sem opinião formada
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">16. Você gostaria de uma nova série de Dragon Ball?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="new-series" id="new-series-1" value="yes-continuation">
+                                    <label class="form-check-label" for="new-series-1">
+                                        Sim, continuando Super
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="new-series" id="new-series-2" value="yes-reboot">
+                                    <label class="form-check-label" for="new-series-2">
+                                        Sim, um reboot completo
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="new-series" id="new-series-3" value="yes-spinoff">
+                                    <label class="form-check-label" for="new-series-3">
+                                        Sim, um spin-off com outros personagens
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="new-series" id="new-series-4" value="no">
+                                    <label class="form-check-label" for="new-series-4">
+                                        Não, já temos material suficiente
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="favorite-universe" class="form-label">17. Qual seu universo favorito de Dragon Ball Super?</label>
+                                <select class="form-select" id="favorite-universe" name="favorite-universe">
+                                    <option value="">Selecione um universo</option>
+                                    <option value="u7">Universo 7 (Principal)</option>
+                                    <option value="u6">Universo 6 (Saiyajins)</option>
+                                    <option value="u11">Universo 11 (Tropa do Orgulho)</option>
+                                    <option value="u2">Universo 2 (Ribrianne)</option>
+                                    <option value="u4">Universo 4 (Quitela)</option>
+                                    <option value="other">Outro Universo</option>
+                                    <option value="none">Não assisti Super</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">18. O que você acha do escalonamento de poder em Dragon Ball?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="power-scaling" id="power-1" value="good">
+                                    <label class="form-check-label" for="power-1">
+                                        Gosto do aumento constante de poder
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="power-scaling" id="power-2" value="too-much">
+                                    <label class="form-check-label" for="power-2">
+                                        Os personagens estão poderosos demais
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="power-scaling" id="power-3" value="inconsistent">
+                                    <label class="form-check-label" for="power-3">
+                                        Acho inconsistente
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="power-scaling" id="power-4" value="neutral">
+                                    <label class="form-check-label" for="power-4">
+                                        Não me importo com isso
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">19. Qual característica você mais valoriza em um vilão de Dragon Ball?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="villain-characteristic" id="villain-char-1" value="power">
+                                    <label class="form-check-label" for="villain-char-1">
+                                        Poder bruto
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="villain-characteristic" id="villain-char-2" value="intelligence">
+                                    <label class="form-check-label" for="villain-char-2">
+                                        Inteligência e estratégia
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="villain-characteristic" id="villain-char-3" value="personality">
+                                    <label class="form-check-label" for="villain-char-3">
+                                        Personalidade carismática
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="villain-characteristic" id="villain-char-4" value="design">
+                                    <label class="form-check-label" for="villain-char-4">
+                                        Design visual
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="villain-characteristic" id="villain-char-5" value="backstory">
+                                    <label class="form-check-label" for="villain-char-5">
+                                        História de origem
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="db-improve" class="form-label">20. O que você mudaria/melhoraria em Dragon Ball se pudesse?</label>
+                                <textarea class="form-control" id="db-improve" name="db-improve" rows="3" placeholder="Compartilhe sua opinião..."></textarea>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" id="submit-quiz" class="btn btn-warning px-5 py-3">
+                                    <i class="fas fa-paper-plane me-2"></i> Enviar Respostas
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="quiz-results" class="quiz-results mt-4 d-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
